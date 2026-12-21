@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hamrah — Freelance Web Developer in Sri Lanka (@girlchemy._). Crafting clean, responsive websites with HTML5, CSS, and JavaScript." />
+  <title>Hamrah — Freelance Web Developer</title>
+
+  <!-- Modern aesthetic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+/* ==========================================================================
+   Hamrah (@girlchemy._) — Minimal Light-Maroon & Soft Rose Portfolio Theme
+   ========================================================================== */
+
+:root {
+  /* Core Palette — matching the Interactive Portfolio Hero guide */
+  --maroon-deep: #4e222e;
+  --maroon: #6e3343;
+  --maroon-soft: #965b6b;
+  --rose-edge: #dfc2c9;
+  --rose-blush: #f2e1e5;
+  --rose-tint: #faf4f5;
+  --white: #ffffff;
+  --ink: #24161a;
+  --ink-muted: #655056;
+  --line: rgba(78, 34, 46, 0.14);
+  --line-strong: rgba(78, 34, 46, 0.28);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sizing */
+  --header-h: 72px;
+  --container-max: 1120px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--rose-edge), var(--maroon));
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.btn-sm {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.85rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--maroon-deep);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(78, 34, 46, 0.16);
+}
+
+.btn-primary:hover {
+  background: var(--maroon);
+  box-shadow: 0 12px 24px rgba(78, 34, 46, 0.24);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--maroon-deep);
+  border-color: var(--line-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--maroon-deep);
+  background: var(--rose-tint);
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--maroon-deep);
+}
+
+.btn-light:hover {
+  background: var(--rose-blush);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--maroon-deep);
+}
+
+.brand-mark {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--maroon);
+  box-shadow: 0 0 0 4px rgba(150, 91, 107, 0.18);
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--maroon-deep);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-ig {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--maroon-soft);
+  transition: color 0.2s ease;
+}
+
+.nav-ig:hover {
+  color: var(--maroon-deep);
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.mobile-menu-btn span {
+  display: block;
+  height: 1.8px;
+  width: 100%;
+  background: var(--maroon-deep);
+  border-radius: 2px;
+}
+
+.mobile-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer a:not(.btn) {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--maroon-deep);
+}
+
+/* ==========================================================================
+   Interactive 3-Zone Hero
+   Bright white glow centered behind character -> dusty rose -> light maroon edges
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  padding-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  /* Pure white core transitioning into soft rose & light maroon edges */
+  background:
+    radial-gradient(ellipse 46% 58% at 50% 52%, #ffffff 0%, #fffdfd 40%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(ellipse 88% 85% at 50% 50%, #ffffff 22%, #f4dfe4 60%, #debcc4 86%, #c89ca7 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(74vw, 760px);
+  height: min(74vw, 760px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.72) 38%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(138, 76, 92, 0.16) 0%, transparent 22%, transparent 78%, rgba(138, 76, 92, 0.16) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 22%, transparent 86%, rgba(255, 255, 255, 0.92) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: min(100% - 3rem, 1340px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(320px, 600px) minmax(190px, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Side notes */
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.hero-left {
+  align-items: flex-start;
+  text-align: left;
+  padding-bottom: 3rem;
+}
+
+.hero-right {
+  align-items: flex-end;
+  text-align: right;
+  padding-bottom: 2rem;
+}
+
+.intro-note {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.intro-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--maroon-deep);
+}
+
+.intro-role {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--maroon);
+}
+
+.intro-meta {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--maroon-soft);
+}
+
+/* Subtle animated cursor indicator */
+.cursor-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(110, 51, 67, 0.16);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--maroon);
+  backdrop-filter: blur(8px);
+}
+
+.cursor-icon {
+  display: inline-flex;
+  color: var(--maroon);
+  animation: cursorNudge 2.4s ease-in-out infinite;
+}
+
+@keyframes cursorNudge {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(4px, -2px); }
+  65% { transform: translate(-3px, 2px); }
+}
+
+/* Contextual reaction messages (minimal, no emojis) */
+.reaction-message {
+  margin: 0;
+  min-height: 1.6em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--maroon-deep);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.reaction-message.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reaction-left {
+  margin-top: 1.25rem;
+}
+
+.reaction-right {
+  max-width: 240px;
+}
+
+/* Center stage */
+.hero-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  padding-top: 1.25rem;
+}
+
+.center-message-slot {
+  min-height: 2.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -0.35rem;
+  z-index: 3;
+}
+
+.reaction-center {
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  text-align: center;
+  color: var(--maroon-deep);
+}
+
+.character-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 640 / 580;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.character-halo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0) 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-frame-canvas,
+.hero-character-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.hero-frame-canvas[hidden],
+.hero-character-svg[hidden] {
+  display: none;
+}
+
+/* Mobile tap greeting button (desktop hidden) */
+.mobile-greet-btn {
+  display: none;
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  margin-top: 0.25rem;
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(110, 51, 67, 0.28);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--maroon-deep);
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+/* Bottom exploration cue */
+.explore-cue {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  opacity: 0.82;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.explore-cue:hover {
+  opacity: 1;
+  transform: translateY(3px);
+}
+
+.explore-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, var(--maroon), transparent);
+}
+
+/* ==========================================================================
+   Content Sections
+   ========================================================================== */
+.section {
+  padding: 5.5rem 0;
+}
+
+.section-tinted {
+  background: var(--rose-tint);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
+  flex-wrap: wrap;
+}
+
+.section-eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon-soft);
+}
+
+.section-eyebrow.light {
+  color: var(--rose-edge);
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--maroon-deep);
+}
+
+.section-title em,
+.contact-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.section-desc {
+  margin: 0;
+  max-width: 420px;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Projects Grid
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--maroon-deep);
+  color: var(--maroon-deep);
+}
+
+.filter-btn.is-active {
+  background: var(--maroon-deep);
+  color: var(--white);
+  border-color: var(--maroon-deep);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--white);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(110, 51, 67, 0.34);
+  box-shadow: 0 18px 36px rgba(78, 34, 46, 0.09);
+}
+
+.project-preview {
+  position: relative;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-preview-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--maroon-deep);
+  letter-spacing: -0.01em;
+}
+
+.project-preview-sub {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin-top: 0.25rem;
+}
+
+.preview-inner {
+  text-align: center;
+  padding: 1rem;
+}
+
+.project-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.project-tag {
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--rose-blush);
+  color: var(--maroon-deep);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.project-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.project-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  letter-spacing: -0.02em;
+}
+
+.project-desc {
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.tech-pill {
+  padding: 0.22rem 0.58rem;
+  border-radius: 6px;
+  background: var(--rose-tint);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--maroon);
+}
+
+.project-cta {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--maroon-deep);
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.lead {
+  margin: 1.2rem 0 0.85rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.muted {
+  margin: 0 0 1.75rem;
+  color: var(--ink-muted);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.detail-list {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detail-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--maroon-soft);
+}
+
+.detail-row dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.text-link {
+  color: var(--maroon);
+  border-bottom: 1px solid rgba(110, 51, 67, 0.35);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f9e66;
+}
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.skill-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(110, 51, 67, 0.32);
+  box-shadow: 0 12px 28px rgba(78, 34, 46, 0.07);
+}
+
+.skill-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--maroon-soft);
+}
+
+.skill-name {
+  margin: 0.5rem 0 0.55rem;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  letter-spacing: -0.02em;
+}
+
+.skill-desc {
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.skill-bar {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--rose-blush);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--maroon-soft), var(--maroon-deep));
+}
+
+/* ==========================================================================
+   Timeline (Education & Journey)
+   ========================================================================== */
+.timeline {
+  display: grid;
+  gap: 1.25rem;
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: var(--rose-edge);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.45rem 1.65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.85rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--maroon);
+  box-shadow: 0 0 0 4px var(--rose-blush);
+}
+
+.timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.timeline-role {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--maroon-soft);
+}
+
+.timeline-org {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--maroon);
+}
+
+.timeline-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Contact Panel
+   ========================================================================== */
+.contact-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border-radius: 30px;
+  background: linear-gradient(140deg, var(--maroon-deep) 0%, var(--maroon) 65%, #7e4051 100%);
+  color: var(--white);
+  box-shadow: 0 24px 60px rgba(78, 34, 46, 0.18);
+}
+
+.contact-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.contact-desc {
+  margin: 0 0 1.85rem;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 400px;
+}
+
+.contact-form {
+  padding: 1.75rem;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--maroon-deep);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--rose-tint);
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--maroon);
+  background: var(--white);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.form-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9e2a2b;
+  font-weight: 500;
+}
+
+.form-success {
+  padding: 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--rose-blush);
+  color: var(--maroon-deep);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-success[hidden] {
+  display: none;
+}
+
+.form-success p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-brand a,
+.back-top {
+  color: var(--maroon-deep);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Project Modal
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(36, 22, 26, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  width: min(100%, 660px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 70px rgba(36, 22, 26, 0.28);
+  animation: modalRise 0.24s ease;
+}
+
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--maroon-deep);
+}
+
+.modal-close:hover {
+  background: var(--rose-blush);
+}
+
+.modal-preview {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-body {
+  padding: 1.5rem 1.7rem 1.75rem;
+}
+
+.modal-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+}
+
+.modal-summary {
+  margin: 0 0 1.35rem;
+  color: var(--ink-muted);
+}
+
+.modal-detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.35rem;
+  margin-bottom: 1.4rem;
+}
+
+.modal-detail-grid h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  color: var(--maroon-soft);
+}
+
+.modal-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--maroon-deep);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 10px 26px rgba(36, 22, 26, 0.25);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .reaction-left {
+    display: none;
+  }
+
+  .cursor-hint {
+    display: none;
+  }
+
+  .mobile-greet-btn {
+    display: inline-flex;
+  }
+
+  .character-stage {
+    max-width: 440px;
+  }
+
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links,
+  .nav-ig,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding-bottom: 1.75rem;
+  }
+
+  .hero-inner {
+    width: calc(100% - 1.5rem);
+  }
+
+  .character-stage {
+    max-width: 340px;
+  }
+
+  .projects-grid,
+  .skills-grid,
+  .modal-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    padding: 1.65rem 1.25rem;
+  }
+
+  .contact-form {
+    padding: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Subtle scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Minimal Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Hamrah Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Hamrah</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="https://www.instagram.com/girlchemy._/" target="_blank" rel="noopener noreferrer" class="nav-ig">
+          @girlchemy._
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's Talk</a>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="btn btn-primary">Let's Talk</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         Interactive 3-Zone Portfolio Hero
+         (White center glow + soft dusty-rose / light-maroon edge gradient)
+         ================================================================ -->
+    <section class="hero" id="hero" aria-label="Interactive Portfolio Hero">
+      <!-- Subtle ambient glow layers -->
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <!-- Invisible horizontal interaction zone labels for desktop accessibility/debug -->
+      <div class="hero-inner">
+        <!-- LEFT AREA: Personal intro + subtle cursor instruction -->
+        <aside class="hero-side hero-left">
+          <div class="intro-note">
+            <h1 class="intro-name">I'm Hamrah</h1>
+            <p class="intro-role">Freelance Web Developer</p>
+            <p class="intro-meta">Sri Lanka &middot; @girlchemy._</p>
+          </div>
+
+          <div class="cursor-hint" id="cursorHint">
+            <span class="cursor-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3l14 7-6 2-2 6L5 3z"></path>
+              </svg>
+            </span>
+            <span class="cursor-hint-text" id="cursorHintText">Move cursor to call me !</span>
+          </div>
+
+          <!-- Contextual left message appears here when cursor enters LEFT zone -->
+          <p class="reaction-message reaction-left" id="reactionLeft" aria-live="polite"></p>
+        </aside>
+
+        <!-- CENTER AREA: Large interactive character + laptop -->
+        <div class="hero-center" id="heroStage">
+          <!-- Center contextual greeting message (subtle, no emojis) -->
+          <div class="center-message-slot" aria-live="polite">
+            <p class="reaction-message reaction-center" id="reactionCenter"></p>
+          </div>
+
+          <div class="character-stage" id="characterStage">
+            <!-- Soft white halo behind character -->
+            <div class="character-halo" aria-hidden="true"></div>
+
+            <!-- 1) Real video-extracted frame canvas (auto-used when frames are enabled in script.js) -->
+            <canvas
+              id="heroFrameCanvas"
+              class="hero-frame-canvas"
+              width="960"
+              height="960"
+              aria-label="Interactive animated character working on laptop"
+              hidden
+            ></canvas>
+
+            <!-- 2) Built-in smooth animated character fallback (matches all 7 guide actions) -->
+            <svg
+              id="heroCharacterSvg"
+              class="hero-character-svg"
+              viewBox="0 0 640 580"
+              role="img"
+              aria-label="Animated web developer character wearing a headset and working on a laptop"
+            >
+              <defs>
+                <radialGradient id="skinShade" cx="48%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#f5d3be" />
+                  <stop offset="100%" stop-color="#dfb095" />
+                </radialGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3c262b" />
+                  <stop offset="55%" stop-color="#28181d" />
+                  <stop offset="100%" stop-color="#1a0f13" />
+                </linearGradient>
+                <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8b4f5c" />
+                  <stop offset="100%" stop-color="#61313d" />
+                </linearGradient>
+                <linearGradient id="laptopLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#efe6e8" />
+                  <stop offset="55%" stop-color="#d8c6ca" />
+                  <stop offset="100%" stop-color="#bda5aa" />
+                </linearGradient>
+                <linearGradient id="headsetBand" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4e2630" />
+                  <stop offset="50%" stop-color="#7c4452" />
+                  <stop offset="100%" stop-color="#46202a" />
+                </linearGradient>
+                <radialGradient id="deskShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6f3644" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#6f3644" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="screenBounce" cx="50%" cy="70%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft contact shadow beneath desk/laptop -->
+              <ellipse cx="320" cy="522" rx="220" ry="26" fill="url(#deskShadow)" />
+
+              <!-- Character torso / breathing group -->
+              <g id="charBody">
+                <!-- Back hair silhouette -->
+                <g id="charHairBack">
+                  <path d="M214 218 C206 116, 260 66, 320 66 C380 66, 434 116, 426 218 C432 288, 438 352, 412 390 C385 408, 255 408, 228 390 C202 352, 208 288, 214 218 Z" fill="url(#hairGrad)" />
+                </g>
+
+                <!-- Shoulders & cozy light-maroon knit sweater -->
+                <path d="M180 460 C186 382, 228 342, 286 332 L354 332 C412 342, 454 382, 460 460 Z" fill="url(#sweaterGrad)" />
+                <!-- Sweater collar -->
+                <path d="M278 334 C294 358, 346 358, 362 334 C354 322, 286 322, 278 334 Z" fill="#512631" />
+                <path d="M294 322 L346 322 L342 342 C328 352, 312 352, 298 342 Z" fill="#d9a88e" />
+
+                <!-- Subtle sweater fold lines -->
+                <path d="M242 380 C252 405, 254 428, 248 450" fill="none" stroke="#4f2430" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+                <path d="M398 380 C388 405, 386 428, 392 450" fill="none" stroke="#4f2430" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+
+                <!-- Headset resting around neck (fades in when removed) -->
+                <g id="headsetNeck" opacity="0">
+                  <path d="M266 318 C272 354, 368 354, 374 318" fill="none" stroke="url(#headsetBand)" stroke-width="11" stroke-linecap="round" />
+                  <ellipse cx="266" cy="330" rx="17" ry="22" transform="rotate(-24 266 330)" fill="#3b1b24" />
+                  <ellipse cx="266" cy="330" rx="10" ry="14" transform="rotate(-24 266 330)" fill="#a86a78" />
+                  <ellipse cx="374" cy="330" rx="17" ry="22" transform="rotate(24 374 330)" fill="#3b1b24" />
+                  <ellipse cx="374" cy="330" rx="10" ry="14" transform="rotate(24 374 330)" fill="#a86a78" />
+                </g>
+
+                <!-- Neck -->
+                <rect x="298" y="294" width="44" height="44" rx="18" fill="url(#skinShade)" />
+                <ellipse cx="320" cy="306" rx="22" ry="9" fill="#c79276" opacity="0.38" />
+
+                <!-- HEAD GROUP (turns smoothly left / center / right) -->
+                <g id="charHead">
+                  <!-- Ears -->
+                  <ellipse cx="242" cy="224" rx="13" ry="20" fill="#e5b99f" />
+                  <ellipse cx="398" cy="224" rx="13" ry="20" fill="#e5b99f" />
+
+                  <!-- Face contour -->
+                  <path id="faceShape" d="M244 198 C244 134, 276 108, 320 108 C364 108, 396 134, 396 198 C396 266, 362 308, 320 308 C278 308, 244 266, 244 198 Z" fill="url(#skinShade)" />
+
+                  <!-- Soft laptop screen glow on cheeks/chin -->
+                  <ellipse cx="320" cy="252" rx="64" ry="52" fill="url(#screenBounce)" />
+
+                  <!-- Soft dusty-rose blush -->
+                  <ellipse cx="272" cy="242" rx="16" ry="8" fill="#d97d87" opacity="0.28" />
+                  <ellipse cx="368" cy="242" rx="16" ry="8" fill="#d97d87" opacity="0.28" />
+
+                  <!-- Facial features group (stronger parallax when turning) -->
+                  <g id="charFeatures">
+                    <!-- Eyebrows -->
+                    <path id="browLeft" d="M268 198 Q285 191 301 197" fill="none" stroke="#2d1a1f" stroke-width="4.2" stroke-linecap="round" />
+                    <path id="browRight" d="M339 197 Q355 191 372 198" fill="none" stroke="#2d1a1f" stroke-width="4.2" stroke-linecap="round" />
+
+                    <!-- Eyes -->
+                    <g id="eyeLeft">
+                      <ellipse cx="285" cy="218" rx="12" ry="12" fill="#fffaf8" />
+                      <g id="pupilLeft">
+                        <circle cx="285" cy="219" r="7.2" fill="#2b171d" />
+                        <circle cx="282.5" cy="216" r="2.4" fill="#ffffff" />
+                      </g>
+                      <path d="M272 214 Q285 204 298 214" fill="none" stroke="#231217" stroke-width="3.6" stroke-linecap="round" />
+                    </g>
+                    <g id="eyeRight">
+                      <ellipse cx="355" cy="218" rx="12" ry="12" fill="#fffaf8" />
+                      <g id="pupilRight">
+                        <circle cx="355" cy="219" r="7.2" fill="#2b171d" />
+                        <circle cx="352.5" cy="216" r="2.4" fill="#ffffff" />
+                      </g>
+                      <path d="M342 214 Q355 204 368 214" fill="none" stroke="#231217" stroke-width="3.6" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Blink lids -->
+                    <ellipse id="lidLeft" cx="285" cy="218" rx="13" ry="0" fill="#e6bca3" />
+                    <ellipse id="lidRight" cx="355" cy="218" rx="13" ry="0" fill="#e6bca3" />
+
+                    <!-- Nose -->
+                    <path d="M318 228 Q315 244 322 248" fill="none" stroke="#c38e74" stroke-width="2.6" stroke-linecap="round" />
+
+                    <!-- Mouth (interpolates from calm focus smile to excited greeting smile) -->
+                    <path id="mouthPath" d="M306 266 Q320 273 334 266" fill="none" stroke="#8a444d" stroke-width="3.6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Front hair bangs & side strands -->
+                  <g id="charHairFront">
+                    <path d="M236 186 C238 118, 282 88, 322 88 C368 88, 404 120, 406 188 C392 162, 372 140, 344 134 C324 156, 288 168, 260 156 C250 166, 242 176, 236 186 Z" fill="url(#hairGrad)" />
+                    <!-- Soft hair highlight -->
+                    <path d="M268 116 C296 102, 336 100, 368 118" fill="none" stroke="#62424a" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+                    <!-- Side locks -->
+                    <path d="M242 166 C234 210, 238 264, 248 298 C258 272, 256 226, 258 176 Z" fill="url(#hairGrad)" />
+                    <path d="M398 166 C406 210, 402 264, 392 298 C382 272, 384 226, 382 176 Z" fill="url(#hairGrad)" />
+                  </g>
+
+                  <!-- HEADSET ON HEAD (lifts up and fades to neck headset during center greeting) -->
+                  <g id="headsetOn">
+                    <!-- Arc band -->
+                    <path d="M232 214 C232 106, 272 78, 320 78 C368 78, 408 106, 408 214" fill="none" stroke="url(#headsetBand)" stroke-width="14" stroke-linecap="round" />
+                    <path d="M254 114 C284 86, 356 86, 386 114" fill="none" stroke="#b98390" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+                    <!-- Left earcup -->
+                    <rect x="216" y="192" width="32" height="62" rx="15" fill="#3a1a22" />
+                    <rect x="223" y="200" width="18" height="46" rx="9" fill="#a86a78" />
+                    <!-- Right earcup -->
+                    <rect x="392" y="192" width="32" height="62" rx="15" fill="#3a1a22" />
+                    <rect x="399" y="200" width="18" height="46" rx="9" fill="#a86a78" />
+                    <!-- Subtle mic boom -->
+                    <path d="M228 242 C232 274, 266 286, 294 282" fill="none" stroke="#3a1a22" stroke-width="4.5" stroke-linecap="round" />
+                    <ellipse cx="297" cy="282" rx="7" ry="4.5" fill="#7c4452" />
+                  </g>
+                </g>
+
+                <!-- Left arm / typing hand -->
+                <g id="armLeft">
+                  <path d="M214 398 C202 424, 206 456, 224 468 L260 462 C250 434, 248 412, 244 394 Z" fill="url(#sweaterGrad)" />
+                </g>
+
+                <!-- Right arm (waves hello & points downward during center greeting!) -->
+                <g id="armRightRest">
+                  <path d="M426 398 C438 424, 434 456, 416 468 L380 462 C390 434, 392 412, 396 394 Z" fill="url(#sweaterGrad)" />
+                </g>
+
+                <g id="armRightWave" opacity="0">
+                  <!-- Upper arm + sleeve -->
+                  <path d="M406 376 C446 364, 478 338, 492 290 L460 280 C446 318, 422 338, 392 346 Z" fill="url(#sweaterGrad)" />
+                  <!-- Sleeve cuff -->
+                  <ellipse cx="476" cy="284" rx="19" ry="10" transform="rotate(18 476 284)" fill="#512631" />
+                  <!-- Open waving hand -->
+                  <g id="waveHand">
+                    <path d="M466 276 C460 256, 464 236, 474 234 C480 233, 483 246, 484 256 C486 234, 494 222, 501 224 C508 226, 504 248, 501 260 C507 240, 517 230, 523 234 C529 238, 520 258, 514 270 C522 256, 531 250, 535 256 C539 262, 524 286, 512 296 C498 308, 474 300, 466 276 Z" fill="url(#skinShade)" />
+                  </g>
+                </g>
+
+                <!-- Pointing hand cue toward portfolio (clear of laptop edge) -->
+                <g id="armRightPoint" opacity="0">
+                  <path d="M412 390 C456 410, 492 438, 502 478 L468 484 C458 450, 434 430, 396 414 Z" fill="url(#sweaterGrad)" />
+                  <ellipse cx="485" cy="480" rx="18" ry="9" fill="#512631" />
+                  <!-- Hand pointing cleanly downward -->
+                  <path d="M472 480 C468 498, 474 512, 482 512 L482 538 C482 548, 495 548, 495 538 L495 512 C504 510, 510 496, 504 480 Z" fill="url(#skinShade)" />
+                </g>
+              </g>
+
+              <!-- Full Minimalist Laptop in Foreground (entire laptop always visible!) -->
+              <g id="laptopGroup">
+                <!-- Subtle desk surface line -->
+                <rect x="86" y="516" width="468" height="10" rx="5" fill="#e8d6da" />
+                <rect x="116" y="526" width="408" height="8" rx="4" fill="#c9a8b0" opacity="0.45" />
+
+                <!-- Laptop back lid (sleek dusty pearl & rose metallic edge) -->
+                <rect x="172" y="368" width="296" height="150" rx="16" fill="#9f8289" />
+                <rect x="176" y="372" width="288" height="142" rx="14" fill="url(#laptopLidGrad)" />
+
+                <!-- Minimal studio emblem on laptop lid -->
+                <circle cx="320" cy="442" r="20" fill="none" stroke="#8b4f5c" stroke-width="2.2" opacity="0.55" />
+                <text x="320" y="447" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#703b48" opacity="0.72">&lt;/&gt;</text>
+
+                <!-- Laptop base hinge -->
+                <rect x="154" y="512" width="332" height="12" rx="6" fill="#bfa3aa" />
+                <rect x="278" y="512" width="84" height="5" rx="2.5" fill="#8f6e77" opacity="0.55" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT AREA: Contextual reaction message for RIGHT zone -->
+        <aside class="hero-side hero-right">
+          <p class="reaction-message reaction-right" id="reactionRight" aria-live="polite"></p>
+        </aside>
+      </div>
+
+      <!-- Mobile-friendly tap trigger shown only on touch/small screens -->
+      <button type="button" class="mobile-greet-btn" id="mobileGreetBtn">
+        Tap to say hello
+      </button>
+
+      <!-- Bottom portfolio exploration cue -->
+      <a href="#work" class="explore-cue" aria-label="Scroll to portfolio work">
+        <span>Scroll to explore</span>
+        <span class="explore-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ================================================================
+         Selected Work / Projects
+         ================================================================ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">01 &mdash; Selected Work</p>
+            <h2 class="section-title">Crafted Websites</h2>
+          </div>
+          <p class="section-desc">
+            A growing collection of clean, responsive websites built with HTML5, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="Brand Website" role="tab" aria-selected="false">Brand Websites</button>
+          <button type="button" class="filter-btn" data-filter="Special Occasion" role="tab" aria-selected="false">Special Occasions</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated cleanly from PORTFOLIO_DATA in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         About Me
+         ================================================================ -->
+    <section class="section section-tinted" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="section-eyebrow">02 &mdash; About Me</p>
+          <h2 class="section-title">Thoughtful code with a <em>creative</em> eye.</h2>
+          <p class="lead">
+            I'm Hamrah, a freelance web developer based in Sri Lanka sharing my work through <strong>@girlchemy._</strong>.
+          </p>
+          <p class="muted">
+            I specialize in building clean, responsive, and memorable websites using HTML5, CSS, and JavaScript &mdash; from business sites like <strong>Zyralk</strong> to heartfelt custom sites created for special occasions. Alongside freelancing, I'm pursuing my Bachelor of Software Engineering (BSE) at The Open University of Sri Lanka.
+          </p>
+
+          <div class="about-actions">
+            <a href="https://www.instagram.com/girlchemy._/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Follow @girlchemy._
+            </a>
+            <a href="#contact" class="btn btn-outline">Start a Project</a>
+          </div>
+        </div>
+
+        <div class="about-details reveal">
+          <dl class="detail-list">
+            <div class="detail-row">
+              <dt>Name</dt>
+              <dd>Hamrah</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Role</dt>
+              <dd>Freelance Web Developer</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Location</dt>
+              <dd>Sri Lanka</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Education</dt>
+              <dd>BSE, Open University of Sri Lanka</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Instagram</dt>
+              <dd><a href="https://www.instagram.com/girlchemy._/" target="_blank" rel="noopener noreferrer" class="text-link">@girlchemy._</a></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Availability</dt>
+              <dd><span class="status-dot" aria-hidden="true"></span>Open for freelance work</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Skills
+         ================================================================ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">03 &mdash; Capabilities</p>
+            <h2 class="section-title">Core Skills</h2>
+          </div>
+          <p class="section-desc">
+            Strong front-end fundamentals focused on clean layout, smooth interactivity, and responsive craft.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal" id="skillsGrid">
+          <!-- Populated from PORTFOLIO_DATA in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Education & Journey
+         ================================================================ -->
+    <section class="section section-tinted" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">04 &mdash; Background</p>
+            <h2 class="section-title">Education &amp; Journey</h2>
+          </div>
+        </div>
+
+        <div class="timeline reveal" id="timeline">
+          <!-- Populated from PORTFOLIO_DATA in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Contact
+         ================================================================ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <p class="section-eyebrow light">05 &mdash; Get in Touch</p>
+            <h2 class="contact-title">Let's build something <em>memorable</em> together.</h2>
+            <p class="contact-desc">
+              Need a clean website for your brand or a custom site for a special occasion? Reach out on Instagram or leave a message here.
+            </p>
+            <div class="contact-links">
+              <a href="https://www.instagram.com/girlchemy._/" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+                DM @girlchemy._
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Your name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="senderContact">Email or Instagram</label>
+              <input type="text" id="senderContact" name="contact" placeholder="you@example.com or @handle" required />
+            </div>
+
+            <div class="form-field">
+              <label for="projectType">Website Type</label>
+              <select id="projectType" name="type">
+                <option value="Business / Brand Website">Business / Brand Website</option>
+                <option value="Special Occasion Website">Special Occasion Website</option>
+                <option value="Personal Portfolio">Personal Portfolio</option>
+                <option value="Other Inquiry">Other Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="senderMessage">Tell me about your idea</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Share a few details about what you'd like to create..." required></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="formSubmitBtn">
+              Send Message
+            </button>
+
+            <div class="form-success" id="formSuccess" hidden>
+              <strong>Thank you!</strong>
+              <p id="formSuccessText"></p>
+              <button type="button" class="btn btn-outline btn-sm" id="resetFormBtn">Send another note</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">&copy; <span id="currentYear">2026</span> Hamrah &middot; <a href="https://www.instagram.com/girlchemy._/" target="_blank" rel="noopener noreferrer">@girlchemy._</a></p>
+      <p class="footer-meta">Sri Lanka &middot; Built with HTML5, CSS &amp; JavaScript</p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span class="project-tag" id="modalCategory">Category</span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">&times;</button>
+      </div>
+      <div class="modal-preview" id="modalPreview" aria-hidden="true"></div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-detail-grid">
+          <div>
+            <h4>Highlights</h4>
+            <ul id="modalHighlights" class="modal-list"></ul>
+          </div>
+          <div>
+            <h4>Built With</h4>
+            <div class="tag-row" id="modalTech"></div>
+          </div>
+        </div>
+        <div class="modal-footer" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/**
+ * ============================================================================
+ *  1. CHARACTER VIDEO FRAME CONFIG
+ *  ----------------------------------------------------------------------------
+ *  When you generate your character video (e.g. in Google Flow) and extract
+ *  frames into a `frames/` folder next to index.html, flip `enabled: true`
+ *  and adjust the frame counts/ranges below.
+ *
+ *  Until then, the built-in interactive SVG character smoothly plays all 7
+ *  guide states (working, look left, look right, notice, remove headset,
+ *  wave hello, point down) using requestAnimationFrame interpolation.
+ * ============================================================================
+ */
+const HERO_FRAMES_CONFIG = {
+  enabled: false, // Set to true once your extracted frames are inside ./frames/
+  folder: "frames",
+  prefix: "frame_", // e.g. frames/frame_0001.webp
+  digits: 4,
+  ext: "webp",
+  totalFrames: 180,
+  // Frame ranges (1-indexed) matching your video's action sequence:
+  ranges: {
+    work: [1, 30],       // Character working on laptop
+    lookLeft: [31, 60],  // Notices something and looks left
+    lookRight: [61, 90], // Looks right
+    greet: [91, 180]     // Notices visitor -> removes headset -> waves -> points down
+  }
+};
+
+/**
+ * ============================================================================
+ *  2. HAMRAH'S PORTFOLIO CONTENT — easy to update anytime
+ * ============================================================================
+ */
+const PORTFOLIO_DATA = {
+  instagramUrl: "https://www.instagram.com/girlchemy._/",
+  projects: [
+    {
+      id: "zyralk",
+      title: "Zyralk Website",
+      category: "Brand Website",
+      year: "2026",
+      previewBg: "linear-gradient(145deg, #f7eaed 0%, #e5c6ce 100%)",
+      previewLabel: "Zyralk",
+      previewSub: "Web Experience",
+      summary: "A custom web presence created for Zyralk, focused on clean visual hierarchy, responsive layouts across devices, and smooth front-end interactions.",
+      highlights: [
+        "Structured with semantic HTML5 for clarity and accessibility",
+        "Responsive CSS layout engineered for mobile, tablet, and desktop",
+        "Lightweight JavaScript interactions for fast loading"
+      ],
+      tech: ["HTML5", "CSS", "JavaScript"],
+      liveUrl: "", // Add your live Zyralk URL here when ready
+      ctaLabel: "View details"
+    },
+    {
+      id: "special-occasions",
+      title: "Special Occasion Websites",
+      category: "Special Occasion",
+      year: "2025 — 2026",
+      previewBg: "linear-gradient(145deg, #fdf3f5 0%, #ecd4da 100%)",
+      previewLabel: "Moments",
+      previewSub: "Custom Event Sites",
+      summary: "Bespoke, heartfelt websites designed for meaningful celebrations and personal milestones — crafted to feel warm, personal, and effortless to share.",
+      highlights: [
+        "Personalized visual themes, typography, and color palettes",
+        "Smooth animations and interactive reveal moments",
+        "Mobile-first experience designed for easy sharing via link"
+      ],
+      tech: ["HTML5", "CSS", "JavaScript"],
+      liveUrl: "https://www.instagram.com/girlchemy._/",
+      ctaLabel: "View details"
+    },
+    {
+      id: "next-project",
+      title: "Your Next Website",
+      category: "Brand Website",
+      year: "Open",
+      previewBg: "linear-gradient(145deg, #faf4f5 0%, #e8d2d7 100%)",
+      previewLabel: "Let's Create",
+      previewSub: "Available for Freelance",
+      summary: "Planning a clean brand site, portfolio, or a custom special-occasion webpage? Let's turn your idea into a thoughtful, responsive web experience.",
+      highlights: [
+        "Collaborative design-to-code process from idea to launch",
+        "Clean HTML5, CSS, and JavaScript tailored to your needs",
+        "Reach out anytime via @girlchemy._ or the contact form"
+      ],
+      tech: ["HTML5", "CSS", "JavaScript"],
+      liveUrl: "#contact",
+      ctaLabel: "Start a project"
+    }
+  ],
+  skills: [
+    {
+      index: "01",
+      name: "HTML5",
+      level: 92,
+      desc: "Semantic, clean, and accessible page structure built for readability and strong web fundamentals."
+    },
+    {
+      index: "02",
+      name: "CSS",
+      level: 90,
+      desc: "Modern layouts with Flexbox and Grid, responsive styling, refined typography, and subtle motion."
+    },
+    {
+      index: "03",
+      name: "JavaScript",
+      level: 85,
+      desc: "Smooth interactive experiences, DOM control, cursor-reactive animations, and clean client-side logic."
+    }
+  ],
+  timeline: [
+    {
+      role: "Bachelor of Software Engineering (BSE)",
+      org: "The Open University of Sri Lanka",
+      period: "Currently Studying",
+      note: "Building a strong academic foundation in software engineering principles, problem-solving, and modern web development alongside freelance projects."
+    },
+    {
+      role: "Freelance Web Developer",
+      org: "girlchemy._ · Sri Lanka",
+      period: "Active",
+      note: "Creating custom websites including the Zyralk website and bespoke special-occasion websites using HTML5, CSS, and JavaScript."
+    },
+    {
+      role: "G.C.E. Advanced Level (A/Ls)",
+      org: "Completed · Sri Lanka",
+      period: "Completed",
+      note: "Completed Advanced Level studies before transitioning into Software Engineering and freelance web development."
+    }
+  ]
+};
+
+/* ==========================================================================
+   3. INTERACTIVE 3-ZONE HERO ENGINE (requestAnimationFrame interpolation)
+   ========================================================================== */
+function initInteractiveHero() {
+  const hero = document.getElementById("hero");
+  const svg = document.getElementById("heroCharacterSvg");
+  const canvas = document.getElementById("heroFrameCanvas");
+  const reactionLeft = document.getElementById("reactionLeft");
+  const reactionRight = document.getElementById("reactionRight");
+  const reactionCenter = document.getElementById("reactionCenter");
+  const cursorHint = document.getElementById("cursorHint");
+  const mobileGreetBtn = document.getElementById("mobileGreetBtn");
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCompact = () => window.matchMedia("(max-width: 1024px)").matches;
+
+  // Animation state
+  let zone = "work"; // "work" | "left" | "right" | "center"
+  let holdTimer = null;
+  let greetTimers = [];
+
+  // Smoothly interpolated SVG rig values
+  const rig = {
+    headTurn: 0,      // -1 left, 0 center, +1 right
+    gaze: 0,          // -1 left, 0 center, +1 right
+    headsetLift: 0,   // 0 on head, 1 around neck
+    excitement: 0,    // 0 working, 1 warm smile
+    wave: 0,          // 0 rest, 1 raised waving
+    pointDown: 0,     // 0 rest, 1 pointing toward portfolio
+    breath: 0
+  };
+
+  const target = {
+    headTurn: 0,
+    gaze: 0,
+    headsetLift: 0,
+    excitement: 0,
+    wave: 0,
+    pointDown: 0
+  };
+
+  // Optional video frame sequence state
+  let frameImages = [];
+  let framePlayerReady = false;
+  let currentFrame = HERO_FRAMES_CONFIG.ranges.work[0];
+  let targetFrame = HERO_FRAMES_CONFIG.ranges.work[0];
+  const ctx = canvas.getContext("2d");
+
+  function frameUrl(idx) {
+    const num = String(idx).padStart(HERO_FRAMES_CONFIG.digits, "0");
+    return `${HERO_FRAMES_CONFIG.folder}/${HERO_FRAMES_CONFIG.prefix}${num}.${HERO_FRAMES_CONFIG.ext}`;
+  }
+
+  function tryLoadVideoFrames() {
+    if (!HERO_FRAMES_CONFIG.enabled) return;
+    let loaded = 0;
+    const total = HERO_FRAMES_CONFIG.totalFrames;
+    frameImages = new Array(total + 1);
+
+    for (let i = 1; i <= total; i++) {
+      const img = new Image();
+      img.onload = () => {
+        loaded++;
+        if (loaded === 1 && !framePlayerReady) {
+          framePlayerReady = true;
+          svg.hidden = true;
+          canvas.hidden = false;
+          drawFrame(1);
+        }
+      };
+      img.onerror = () => {
+        // Stay gracefully on built-in SVG character if frames are missing
+      };
+      img.src = frameUrl(i);
+      frameImages[i] = img;
+    }
+  }
+
+  function drawFrame(idx) {
+    const clamped = Math.max(1, Math.min(HERO_FRAMES_CONFIG.totalFrames, Math.round(idx)));
+    const img = frameImages[clamped];
+    if (!img || !img.complete || !img.naturalWidth) return;
+    if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  }
+
+  // Contextual reaction message helpers (minimal, no emojis)
+  function setMessage(el, text) {
+    if (!el) return;
+    if (!text) {
+      el.classList.remove("is-visible");
+      return;
+    }
+    el.textContent = text;
+    el.classList.add("is-visible");
+  }
+
+  function clearAllTimers() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    greetTimers.forEach((t) => clearTimeout(t));
+    greetTimers = [];
+  }
+
+  function enterWorkState() {
+    clearAllTimers();
+    zone = "work";
+    target.headTurn = 0;
+    target.gaze = 0;
+    target.headsetLift = 0;
+    target.excitement = 0;
+    target.wave = 0;
+    target.pointDown = 0;
+    targetFrame = HERO_FRAMES_CONFIG.ranges.work[0];
+    setMessage(reactionLeft, "");
+    setMessage(reactionRight, "");
+    setMessage(reactionCenter, "");
+    if (cursorHint) cursorHint.style.opacity = "1";
+  }
+
+  function enterLeftState() {
+    if (zone === "left") return;
+    clearAllTimers();
+    zone = "left";
+    target.headTurn = -1;
+    target.gaze = -1;
+    target.headsetLift = 0;
+    target.excitement = 0.25;
+    target.wave = 0;
+    target.pointDown = 0;
+    targetFrame = HERO_FRAMES_CONFIG.ranges.lookLeft[1];
+    setMessage(reactionRight, "");
+    setMessage(reactionCenter, "");
+    setMessage(reactionLeft, "Anyone here on the left?");
+    // Hold ~2.5s then smoothly return to working state
+    holdTimer = setTimeout(() => {
+      if (zone === "left") enterWorkState();
+    }, 2500);
+  }
+
+  function enterRightState() {
+    if (zone === "right") return;
+    clearAllTimers();
+    zone = "right";
+    target.headTurn = 1;
+    target.gaze = 1;
+    target.headsetLift = 0;
+    target.excitement = 0.25;
+    target.wave = 0;
+    target.pointDown = 0;
+    targetFrame = HERO_FRAMES_CONFIG.ranges.lookRight[1];
+    setMessage(reactionLeft, "");
+    setMessage(reactionCenter, "");
+    setMessage(reactionRight, "Anyone here on the right?");
+    // Hold ~2.5s then smoothly return to working state
+    holdTimer = setTimeout(() => {
+      if (zone === "right") enterWorkState();
+    }, 2500);
+  }
+
+  function enterCenterGreeting() {
+    if (zone === "center") return;
+    clearAllTimers();
+    zone = "center";
+    if (cursorHint) cursorHint.style.opacity = "0.55";
+    setMessage(reactionLeft, "");
+    setMessage(reactionRight, "");
+
+    // Step A: Notice visitor & get excited
+    target.headTurn = 0;
+    target.gaze = 0;
+    target.excitement = 0.85;
+    target.headsetLift = 0;
+    target.wave = 0;
+    target.pointDown = 0;
+    targetFrame = HERO_FRAMES_CONFIG.ranges.greet[0];
+    setMessage(reactionCenter, "Hey, it's you!");
+
+    // Step B: Remove headset around neck & wave hello
+    greetTimers.push(
+      setTimeout(() => {
+        target.headsetLift = 1;
+        target.excitement = 1;
+        target.wave = 1;
+        target.pointDown = 0;
+        const midGreet = Math.round(
+          (HERO_FRAMES_CONFIG.ranges.greet[0] + HERO_FRAMES_CONFIG.ranges.greet[1]) / 2
+        );
+        targetFrame = midGreet;
+        setMessage(reactionCenter, "Hiiii!");
+      }, 520)
+    );
+
+    // Step C: Point downward toward the portfolio
+    greetTimers.push(
+      setTimeout(() => {
+        target.wave = 0;
+        target.pointDown = 1;
+        targetFrame = HERO_FRAMES_CONFIG.ranges.greet[1];
+        setMessage(reactionCenter, "Check out the portfolio");
+      }, 2400)
+    );
+  }
+
+  // Horizontal 3-zone cursor detection (cursor selects zone only, character never chases cursor)
+  hero.addEventListener("pointermove", (e) => {
+    if (isCompact() || e.pointerType === "touch") return;
+    const rect = hero.getBoundingClientRect();
+    const xRatio = (e.clientX - rect.left) / rect.width;
+
+    if (xRatio < 0.34) {
+      enterLeftState();
+    } else if (xRatio > 0.66) {
+      enterRightState();
+    } else {
+      enterCenterGreeting();
+    }
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    if (isCompact()) return;
+    enterWorkState();
+  });
+
+  // Mobile/touch: focus on centered greeting experience
+  if (mobileGreetBtn) {
+    mobileGreetBtn.addEventListener("click", () => {
+      if (zone === "center") {
+        enterWorkState();
+        mobileGreetBtn.textContent = "Tap to say hello";
+      } else {
+        enterCenterGreeting();
+        mobileGreetBtn.textContent = "Say bye";
+      }
+    });
+  }
+
+  // SVG Rig Element References
+  const charBody = document.getElementById("charBody");
+  const charHead = document.getElementById("charHead");
+  const charFeatures = document.getElementById("charFeatures");
+  const charHairFront = document.getElementById("charHairFront");
+  const charHairBack = document.getElementById("charHairBack");
+  const pupilLeft = document.getElementById("pupilLeft");
+  const pupilRight = document.getElementById("pupilRight");
+  const browLeft = document.getElementById("browLeft");
+  const browRight = document.getElementById("browRight");
+  const mouthPath = document.getElementById("mouthPath");
+  const lidLeft = document.getElementById("lidLeft");
+  const lidRight = document.getElementById("lidRight");
+  const headsetOn = document.getElementById("headsetOn");
+  const headsetNeck = document.getElementById("headsetNeck");
+  const armRightRest = document.getElementById("armRightRest");
+  const armRightWave = document.getElementById("armRightWave");
+  const waveHand = document.getElementById("waveHand");
+  const armRightPoint = document.getElementById("armRightPoint");
+
+  // Subtle natural blink cycle
+  let nextBlinkAt = performance.now() + 2600;
+  let blinkAmount = 0;
+
+  function lerp(current, goal, speed) {
+    return current + (goal - current) * speed;
+  }
+
+  function animate(now) {
+    const speed = reducedMotion ? 1 : 0.085;
+
+    if (framePlayerReady) {
+      currentFrame = lerp(currentFrame, targetFrame, reducedMotion ? 1 : 0.14);
+      drawFrame(currentFrame);
+    } else {
+      // Interpolate rig smoothly
+      rig.headTurn = lerp(rig.headTurn, target.headTurn, speed);
+      rig.gaze = lerp(rig.gaze, target.gaze, speed * 1.35);
+      rig.headsetLift = lerp(rig.headsetLift, target.headsetLift, speed * 0.9);
+      rig.excitement = lerp(rig.excitement, target.excitement, speed * 1.1);
+      rig.wave = lerp(rig.wave, target.wave, speed * 1.25);
+      rig.pointDown = lerp(rig.pointDown, target.pointDown, speed * 1.1);
+
+      const breatheY = reducedMotion ? 0 : Math.sin(now * 0.0022) * 3.2;
+      const headTilt = rig.headTurn * 5.2 + (rig.excitement * Math.sin(now * 0.006) * 0.8);
+      const headShiftX = rig.headTurn * 10;
+      const exciteLiftY = -rig.excitement * 4;
+
+      charBody.setAttribute("transform", `translate(0 ${breatheY.toFixed(2)})`);
+      charHead.setAttribute(
+        "transform",
+        `translate(${headShiftX.toFixed(2)} ${exciteLiftY.toFixed(2)}) rotate(${headTilt.toFixed(2)} 320 265)`
+      );
+
+      // Subtle parallax on facial features & hair
+      charFeatures.setAttribute("transform", `translate(${(rig.headTurn * 16).toFixed(2)} 0)`);
+      charHairFront.setAttribute("transform", `translate(${(rig.headTurn * 7).toFixed(2)} 0)`);
+      charHairBack.setAttribute("transform", `translate(${(-rig.headTurn * 6).toFixed(2)} 0)`);
+
+      // Eye gaze
+      const gx = (rig.gaze * 4.5).toFixed(2);
+      const gy = (rig.excitement > 0.4 ? -0.8 : 1.5).toFixed(2);
+      pupilLeft.setAttribute("transform", `translate(${gx} ${gy})`);
+      pupilRight.setAttribute("transform", `translate(${gx} ${gy})`);
+
+      // Eyebrows lift slightly when excited or noticing
+      const browLift = (rig.excitement * 5.5).toFixed(2);
+      browLeft.setAttribute("transform", `translate(0 -${browLift})`);
+      browRight.setAttribute("transform", `translate(0 -${browLift})`);
+
+      // Mouth curve: calm subtle smile -> joyful greeting smile
+      const smileDepth = (273 + rig.excitement * 16).toFixed(1);
+      const mouthWidth = (rig.excitement * 6).toFixed(1);
+      mouthPath.setAttribute(
+        "d",
+        `M${(306 - Number(mouthWidth)).toFixed(1)} 266 Q320 ${smileDepth} ${(334 + Number(mouthWidth)).toFixed(1)} 266`
+      );
+
+      // Natural blinking
+      if (!reducedMotion && now >= nextBlinkAt) {
+        const elapsed = now - nextBlinkAt;
+        if (elapsed < 160) {
+          blinkAmount = Math.sin((elapsed / 160) * Math.PI);
+        } else {
+          blinkAmount = 0;
+          nextBlinkAt = now + 2800 + Math.random() * 2400;
+        }
+      }
+      const lidH = (blinkAmount * 12.5).toFixed(2);
+      lidLeft.setAttribute("ry", lidH);
+      lidRight.setAttribute("ry", lidH);
+
+      // Headset lifts off ears and rests smoothly around neck
+      const liftY = (-rig.headsetLift * 28).toFixed(2);
+      headsetOn.setAttribute("opacity", Math.max(0, 1 - rig.headsetLift * 1.45).toFixed(2));
+      headsetOn.setAttribute("transform", `translate(0 ${liftY})`);
+      headsetNeck.setAttribute("opacity", Math.max(0, (rig.headsetLift - 0.25) * 1.35).toFixed(2));
+
+      // Arm transitions: resting/typing -> waving hello -> pointing down to portfolio
+      const rightActive = Math.max(rig.wave, rig.pointDown);
+      armRightRest.setAttribute("opacity", Math.max(0, 1 - rightActive * 1.35).toFixed(2));
+
+      armRightWave.setAttribute("opacity", rig.wave.toFixed(2));
+      const waveAngle = reducedMotion ? 0 : Math.sin(now * 0.011) * 16 * rig.wave;
+      waveHand.setAttribute("transform", `rotate(${waveAngle.toFixed(2)} 482 286)`);
+
+      armRightPoint.setAttribute("opacity", rig.pointDown.toFixed(2));
+      const pointBob = reducedMotion ? 0 : Math.sin(now * 0.006) * 4 * rig.pointDown;
+      armRightPoint.setAttribute("transform", `translate(0 ${pointBob.toFixed(2)})`);
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  tryLoadVideoFrames();
+  requestAnimationFrame(animate);
+}
+
+/* ==========================================================================
+   4. RENDER PORTFOLIO SECTIONS & INTERACTIONS
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("currentYear").textContent = String(new Date().getFullYear());
+
+  // Initialize interactive 3-zone hero
+  initInteractiveHero();
+
+  // Render projects + filter
+  const projectsGrid = document.getElementById("projectsGrid");
+  const filterBar = document.getElementById("filterBar");
+  let activeFilter = "All";
+
+  function renderProjects() {
+    const list =
+      activeFilter === "All"
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter((p) => p.category === activeFilter);
+
+    projectsGrid.innerHTML = list
+      .map(
+        (p) => `
+        <article class="project-card" tabindex="0" role="button" data-id="${p.id}" aria-label="Open details for ${p.title}">
+          <div class="project-preview" style="background:${p.previewBg}">
+            <div class="preview-inner">
+              <div class="project-preview-label">${p.previewLabel}</div>
+              <div class="project-preview-sub">${p.previewSub}</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-tag">${p.category}</span>
+              <span class="project-year">${p.year}</span>
+            </div>
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-desc">${p.summary}</p>
+            <div class="tag-row">
+              ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join("")}
+            </div>
+            <div class="project-cta">${p.ctaLabel} &rarr;</div>
+          </div>
+        </article>`
+      )
+      .join("");
+  }
+
+  renderProjects();
+
+  filterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    renderProjects();
+  });
+
+  // Render skills
+  document.getElementById("skillsGrid").innerHTML = PORTFOLIO_DATA.skills
+    .map(
+      (s) => `
+      <div class="skill-card">
+        <span class="skill-index">${s.index}</span>
+        <h3 class="skill-name">${s.name}</h3>
+        <p class="skill-desc">${s.desc}</p>
+        <div class="skill-bar" aria-label="${s.name} proficiency">
+          <div class="skill-bar-fill" style="width:${s.level}%"></div>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  // Render timeline
+  document.getElementById("timeline").innerHTML = PORTFOLIO_DATA.timeline
+    .map(
+      (item) => `
+      <article class="timeline-item">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="timeline-head">
+          <h3 class="timeline-role">${item.role}</h3>
+          <span class="timeline-period">${item.period}</span>
+        </div>
+        <p class="timeline-org">${item.org}</p>
+        <p class="timeline-note">${item.note}</p>
+      </article>`
+    )
+    .join("");
+
+  // Project Detail Modal
+  const modal = document.getElementById("projectModal");
+  const modalClose = document.getElementById("modalClose");
+  let lastFocused = null;
+
+  function openModal(id) {
+    const project = PORTFOLIO_DATA.projects.find((p) => p.id === id);
+    if (!project) return;
+    lastFocused = document.activeElement;
+    document.getElementById("modalCategory").textContent = project.category;
+    document.getElementById("modalTitle").textContent = project.title;
+    document.getElementById("modalSummary").textContent = project.summary;
+    const previewEl = document.getElementById("modalPreview");
+    previewEl.style.background = project.previewBg;
+    previewEl.innerHTML = `<div class="preview-inner"><div class="project-preview-label">${project.previewLabel}</div><div class="project-preview-sub">${project.previewSub}</div></div>`;
+    document.getElementById("modalHighlights").innerHTML = project.highlights.map((h) => `<li>${h}</li>`).join("");
+    document.getElementById("modalTech").innerHTML = project.tech.map((t) => `<span class="tech-pill">${t}</span>`).join("");
+
+    const actions = document.getElementById("modalActions");
+    if (project.liveUrl && project.liveUrl.startsWith("#")) {
+      actions.innerHTML = `<a href="${project.liveUrl}" class="btn btn-primary btn-sm" id="modalJumpBtn">Get in touch</a>`;
+      document.getElementById("modalJumpBtn").addEventListener("click", closeModal);
+    } else if (project.liveUrl) {
+      actions.innerHTML = `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit link &nearr;</a>`;
+    } else {
+      actions.innerHTML = `<a href="${PORTFOLIO_DATA.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Ask about this project on Instagram</a>`;
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused) lastFocused.focus();
+  }
+
+  projectsGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".project-card");
+    if (card) openModal(card.dataset.id);
+  });
+
+  projectsGrid.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".project-card");
+    if (!card) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
+  });
+
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  // Mobile Menu
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  mobileMenuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+    mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+    mobileDrawer.hidden = isOpen;
+  });
+
+  mobileDrawer.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileDrawer.hidden = true;
+    }
+  });
+
+  // Toast helper
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2600);
+  }
+
+  // Contact form validation
+  const contactForm = document.getElementById("contactForm");
+  const formError = document.getElementById("formError");
+  const formSuccess = document.getElementById("formSuccess");
+  const formSubmitBtn = document.getElementById("formSubmitBtn");
+
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("senderName").value.trim();
+    const contact = document.getElementById("senderContact").value.trim();
+    const type = document.getElementById("projectType").value;
+    const message = document.getElementById("senderMessage").value.trim();
+
+    if (!name || !contact || !message) {
+      formError.textContent = "Please fill in your name, contact info, and a short message.";
+      formError.hidden = false;
+      return;
+    }
+
+    formError.hidden = true;
+    document.getElementById("formSuccessText").textContent =
+      `Thanks, ${name}! Your "${type}" inquiry is ready. Connect Formspree or Web3Forms to receive messages directly, or message @girlchemy._ on Instagram.`;
+    formSubmitBtn.hidden = true;
+    formSuccess.hidden = false;
+    showToast("Message ready!");
+  });
+
+  document.getElementById("resetFormBtn").addEventListener("click", () => {
+    contactForm.reset();
+    formSuccess.hidden = true;
+    formSubmitBtn.hidden = false;
+  });
+
+  // Header scroll state + progress bar
+  const siteHeader = document.getElementById("siteHeader");
+  const scrollProgress = document.getElementById("scrollProgress");
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      siteHeader.classList.toggle("scrolled", y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : "0%";
+    },
+    { passive: true }
+  );
+
+  // Scroll reveal observer
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+});
+
+</script>
+</body>
+</html>
